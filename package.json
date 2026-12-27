@@ -1,0 +1,15 @@
+{
+  "name": "medical-records",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Clinic: NestJS + MongoDB API, React + Vite patient app",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "reset": "node scripts/reset.mjs",
+    "payments:mock": "node tools/paymob-mock.js"
+  }
+}

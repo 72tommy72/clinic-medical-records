@@ -1,0 +1,13 @@
+# Development overrides, merged automatically by `docker compose up`.
+# Emails are logged instead of sent; uploads need Cloudinary credentials in .env.
+services:
+  mongodb:
+    ports:
+      - '127.0.0.1:27017:27017' # reachable from this machine only (Compass, seed scripts)
+
+  api:
+    environment:
+      NODE_ENV: development
+      MAIL_TRANSPORT: json
+      SWAGGER_ENABLED: 'true'
+      MONGO_AUTO_INDEX: 'true'

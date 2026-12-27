@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Hide the scrollbar on the phone frame. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/*
+ * Values that must keep left-to-right order inside an Arabic (RTL) layout:
+ * phone numbers (+20…), emails, dates, IDs, blood types. Without isolation the
+ * plus sign and the day/month jump to the wrong end of the value.
+ */
+.ltr-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Directional icons (chevrons, back arrows) mirror in Arabic. */
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* A document that arrives rather than appears: restrained, one block after another. */
+@keyframes rx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rx-in {
+  animation: rx-rise 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A printable document: on paper the sheet is the page, and the app chrome is gone. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .rx-no-print {
+    display: none !important;
+  }
+  body > div,
+  .rx-page,
+  main {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .rx-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .rx-sheet section,
+  .rx-sheet li {
+    break-inside: avoid;
+  }
+  /* Paper does not animate: every block is settled and visible. */
+  .rx-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rx-page {
+    min-height: 0 !important;
+  }
+  /* One A4 sheet: the document is dense, so it prints slightly smaller than it reads. */
+  .rx-sheet {
+    zoom: 0.78;
+  }
+}
