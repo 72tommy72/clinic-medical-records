@@ -272,6 +272,12 @@ export const ar: Dict = {
   'signin.portalNote': 'بوابة عيادة محمية بتحقق متعدد الخطوات',
   'signin.help': 'تحتاج مساعدة في الدخول؟ اتصل باستقبال العيادة على',
   'signin.dismiss': 'إغلاق',
+  'signin.demoTitle': 'دخول تجريبي',
+  'signin.demoHint': 'ضغطة واحدة تدخلك باسم أحد المستخدمين التجريبيين.',
+  'signin.demoAdmin': 'ادخل كمدير',
+  'signin.demoDoctor': 'ادخل كطبيب',
+  'signin.demoPatient': 'ادخل كمريض',
+  'signin.demoNote': 'هذه عيادة تجريبية ببيانات وهمية. لا يوجد مرضى حقيقيون ولا سجلات طبية حقيقية.',
 
   'notifs.loading': 'جارٍ تحميل إعداداتك',
   'notifs.saveError': 'تعذّر حفظ هذا التغيير.',

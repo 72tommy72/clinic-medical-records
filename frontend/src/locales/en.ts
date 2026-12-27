@@ -272,6 +272,12 @@ export const en = {
   'signin.portalNote': 'Protected clinic portal with multi-factor authentication',
   'signin.help': 'Need help signing in? Call the clinic reception at',
   'signin.dismiss': 'Dismiss error',
+  'signin.demoTitle': 'Demo access',
+  'signin.demoHint': 'One click signs you in as one of the seeded demo users.',
+  'signin.demoAdmin': 'Enter as administrator',
+  'signin.demoDoctor': 'Enter as doctor',
+  'signin.demoPatient': 'Enter as patient',
+  'signin.demoNote': 'This is a demo clinic with sample data. There are no real patients and no real medical records.',
 
   'notifs.loading': 'Loading your settings',
   'notifs.saveError': 'Could not save that change.',

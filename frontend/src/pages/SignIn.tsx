@@ -5,6 +5,14 @@ import { AppShell } from '../components/ui';
 import { useI18n } from '../lib/i18n';
 import { useSession } from '../lib/session';
 
+const DEMO_PASSWORD = 'Demo12345';
+
+const DEMO_ACCOUNTS = {
+  admin: 'admin@demo.local',
+  doctor: 'doctor1@demo.local',
+  patient: 'patient1@demo.local',
+} as const;
+
 export default function SignIn() {
   const { t } = useI18n();
   const { user, login, clinic } = useSession();
@@ -44,6 +52,24 @@ export default function SignIn() {
         title: err instanceof ApiError && err.status === 401 ? t('signin.invalid') : t('signin.failed'),
         detail: message,
       });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /**
+   * The demo accounts are seeded by the API with one shared password. A visitor
+   * looking at the project should not have to be told credentials to get in, so each
+   * role gets a single button that signs in and lands on that role's home.
+   */
+  async function demoSignIn(demoEmail: string) {
+    setError(null);
+    setBusy(true);
+    try {
+      await login(demoEmail, DEMO_PASSWORD);
+    } catch (err) {
+      const message = err instanceof ApiError ? err.message : t('signin.genericError');
+      setError({ title: t('signin.failed'), detail: message });
     } finally {
       setBusy(false);
     }
@@ -245,6 +271,35 @@ export default function SignIn() {
               <span className="font-caption text-caption text-on-surface-variant font-medium">{t('signin.audited')}</span>
             </div>
           </div>
+        </div>
+
+        <div className="bg-surface-container-lowest rounded-xl shadow-sm p-5 mb-6">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[18px] text-primary">science</span>
+            <p className="font-label-md text-label-md font-semibold text-on-surface">{t('signin.demoTitle')}</p>
+          </div>
+          <p className="mt-1 font-caption text-caption text-on-surface-variant">{t('signin.demoHint')}</p>
+          <div className="mt-3 flex flex-col gap-2">
+            {[
+              { email: DEMO_ACCOUNTS.admin, label: t('signin.demoAdmin'), icon: 'admin_panel_settings' },
+              { email: DEMO_ACCOUNTS.doctor, label: t('signin.demoDoctor'), icon: 'stethoscope' },
+              { email: DEMO_ACCOUNTS.patient, label: t('signin.demoPatient'), icon: 'person' },
+            ].map((account) => (
+              <button
+                className="h-11 w-full rounded-lg border border-outline-variant/70 bg-surface-container-low px-3 font-label-md text-label-md font-medium text-on-surface hover:bg-surface-container-high active:scale-[0.99] transition-all disabled:opacity-60 flex items-center justify-start gap-2.5 text-start"
+                disabled={busy}
+                key={account.email}
+                onClick={() => demoSignIn(account.email)}
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px] text-primary">{account.icon}</span>
+                <span className="truncate">{account.label}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 font-caption text-caption text-on-surface-variant/80 leading-relaxed">
+            {t('signin.demoNote')}
+          </p>
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl shadow-sm p-4 text-center mb-6">
