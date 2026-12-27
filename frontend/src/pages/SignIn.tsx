@@ -257,6 +257,33 @@ export default function SignIn() {
             </div>
           </form>
 
+          {/* One-click demo roles, so a visitor never has to be told credentials. */}
+          <div className="mt-4 rounded-lg bg-surface-container-low p-3">
+            <div className="flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[16px] text-primary">science</span>
+              <span className="font-caption-bold text-caption-bold text-on-surface">{t('signin.demoTitle')}</span>
+            </div>
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {[
+                { email: DEMO_ACCOUNTS.admin, label: t('signin.demoAdmin'), icon: 'admin_panel_settings' },
+                { email: DEMO_ACCOUNTS.doctor, label: t('signin.demoDoctor'), icon: 'stethoscope' },
+                { email: DEMO_ACCOUNTS.patient, label: t('signin.demoPatient'), icon: 'person' },
+              ].map((account) => (
+                <button
+                  className="h-10 rounded-lg border border-outline-variant/70 bg-surface-container-lowest px-2 font-caption-bold text-caption-bold text-on-surface hover:bg-surface-container-high active:scale-[0.99] transition-all disabled:opacity-60 flex items-center justify-center gap-1.5"
+                  disabled={busy}
+                  key={account.email}
+                  onClick={() => demoSignIn(account.email)}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[16px] text-primary">{account.icon}</span>
+                  <span className="truncate">{account.label}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 font-caption text-caption text-on-surface-variant/80 leading-snug">{t('signin.demoNote')}</p>
+          </div>
+
           <div className="mt-6 pt-5 grid grid-cols-2 gap-3 bg-surface-container-low/60 rounded-xl p-3">
             <div className="flex items-center gap-2.5 p-1.5">
               <div className="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
@@ -271,35 +298,6 @@ export default function SignIn() {
               <span className="font-caption text-caption text-on-surface-variant font-medium">{t('signin.audited')}</span>
             </div>
           </div>
-        </div>
-
-        <div className="bg-surface-container-lowest rounded-xl shadow-sm p-5 mb-6">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-primary">science</span>
-            <p className="font-label-md text-label-md font-semibold text-on-surface">{t('signin.demoTitle')}</p>
-          </div>
-          <p className="mt-1 font-caption text-caption text-on-surface-variant">{t('signin.demoHint')}</p>
-          <div className="mt-3 flex flex-col gap-2">
-            {[
-              { email: DEMO_ACCOUNTS.admin, label: t('signin.demoAdmin'), icon: 'admin_panel_settings' },
-              { email: DEMO_ACCOUNTS.doctor, label: t('signin.demoDoctor'), icon: 'stethoscope' },
-              { email: DEMO_ACCOUNTS.patient, label: t('signin.demoPatient'), icon: 'person' },
-            ].map((account) => (
-              <button
-                className="h-11 w-full rounded-lg border border-outline-variant/70 bg-surface-container-low px-3 font-label-md text-label-md font-medium text-on-surface hover:bg-surface-container-high active:scale-[0.99] transition-all disabled:opacity-60 flex items-center justify-start gap-2.5 text-start"
-                disabled={busy}
-                key={account.email}
-                onClick={() => demoSignIn(account.email)}
-                type="button"
-              >
-                <span className="material-symbols-outlined text-[18px] text-primary">{account.icon}</span>
-                <span className="truncate">{account.label}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 font-caption text-caption text-on-surface-variant/80 leading-relaxed">
-            {t('signin.demoNote')}
-          </p>
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl shadow-sm p-4 text-center mb-6">
