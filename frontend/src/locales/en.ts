@@ -274,9 +274,9 @@ export const en = {
   'signin.dismiss': 'Dismiss error',
   'signin.demoTitle': 'Demo access',
   'signin.demoHint': 'One click signs you in as one of the seeded demo users.',
-  'signin.demoAdmin': 'Enter as administrator',
-  'signin.demoDoctor': 'Enter as doctor',
-  'signin.demoPatient': 'Enter as patient',
+  'signin.demoAdmin': 'As admin',
+  'signin.demoDoctor': 'As doctor',
+  'signin.demoPatient': 'As patient',
   'signin.demoNote': 'This is a demo clinic with sample data. There are no real patients and no real medical records.',
 
   'notifs.loading': 'Loading your settings',
