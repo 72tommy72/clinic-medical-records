@@ -144,7 +144,7 @@ export default function BookingDirectory() {
               <Link
                 className="flex items-start gap-3 p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_6px_rgba(15,23,42,0.03)] hover:bg-surface-container-low/40 transition-colors"
                 key={doctor.id}
-                to={`/design/booking/${doctor.id}`}
+                to={`/book/${doctor.id}`}
               >
                 <PersonAvatar person={{ id: doctor.id, name: doctor.name }} size={52} />
                 <div className="min-w-0 flex-1">

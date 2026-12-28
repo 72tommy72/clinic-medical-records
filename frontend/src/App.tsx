@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { BottomNav } from './components/BottomNav';
 import { AppShell, Spinner } from './components/ui';
 import { useSession } from './lib/session';
+import { homeForRole } from './lib/roles';
 import SignIn from './pages/SignIn';
 import VerifyPrescription from './pages/VerifyPrescription';
 import Home from './pages/Home';
@@ -41,7 +42,7 @@ import ClinicVisit from './pages/clinic/VisitDetail';
 import ClinicPatients from './pages/clinic/Patients';
 import ClinicPatientRecord from './pages/clinic/PatientRecord';
 
-function Protected({ children }: { children: ReactNode }) {
+function PatientOnly({ children }: { children: ReactNode }) {
   const { user, loading } = useSession();
   const location = useLocation();
   if (loading) {
@@ -52,6 +53,8 @@ function Protected({ children }: { children: ReactNode }) {
     );
   }
   if (!user) return <Navigate to="/sign-in" replace state={{ from: location.pathname }} />;
+  // Staff have their own workspace; the patient app would only answer them with 403s.
+  if (user.role !== 'patient') return <Navigate to={homeForRole(user.role)} replace />;
   return <>{children}</>;
 }
 
@@ -94,169 +97,163 @@ export default function App() {
       <Route
         path="/"
         element={
-          <Protected>
+          <PatientOnly>
             <Home />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/records"
         element={
-          <Protected>
+          <PatientOnly>
             <MedicalHistory />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/records/profile"
         element={
-          <Protected>
+          <PatientOnly>
             <MedicalProfile />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/records/vitals"
         element={
-          <Protected>
+          <PatientOnly>
             <Vitals />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/results"
         element={
-          <Protected>
+          <PatientOnly>
             <Results />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/results/:orderId/:testId"
         element={
-          <Protected>
+          <PatientOnly>
             <ResultDetail />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/book"
         element={
-          <Protected>
-            <Placeholder title="Book an appointment" note="Doctor directory and slot booking are the next screens in this build." />
-          </Protected>
+          <PatientOnly>
+            <BookingDirectory />
+          </PatientOnly>
+        }
+      />
+      <Route
+        path="/book/done"
+        element={
+          <PatientOnly>
+            <BookingDone />
+          </PatientOnly>
+        }
+      />
+      <Route
+        path="/book/:doctorId"
+        element={
+          <PatientOnly>
+            <BookingDoctor />
+          </PatientOnly>
+        }
+      />
+      <Route
+        path="/book/:doctorId/confirm"
+        element={
+          <PatientOnly>
+            <BookingConfirm />
+          </PatientOnly>
         }
       />
       <Route
         path="/appointments"
         element={
-          <Protected>
+          <PatientOnly>
             <MyAppointments />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/appointments/:id"
         element={
-          <Protected>
+          <PatientOnly>
             <AppointmentDetails />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/bills"
         element={
-          <Protected>
+          <PatientOnly>
             <MyBills />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/account/security"
         element={
-          <Protected>
+          <PatientOnly>
             <Security />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/bills/:id/pay"
         element={
-          <Protected>
+          <PatientOnly>
             <Checkout />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/payments/result"
         element={
-          <Protected>
+          <PatientOnly>
             <PaymentResult />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/account"
         element={
-          <Protected>
+          <PatientOnly>
             <Account />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/account/notifications"
         element={
-          <Protected>
+          <PatientOnly>
             <NotificationSettings />
-          </Protected>
+          </PatientOnly>
         }
       />
-      <Route
-        path="/design/booking"
-        element={
-          <Protected>
-            <BookingDirectory />
-          </Protected>
-        }
-      />
-      <Route
-        path="/design/booking/done"
-        element={
-          <Protected>
-            <BookingDone />
-          </Protected>
-        }
-      />
-      <Route
-        path="/design/booking/:doctorId"
-        element={
-          <Protected>
-            <BookingDoctor />
-          </Protected>
-        }
-      />
-      <Route
-        path="/design/booking/:doctorId/confirm"
-        element={
-          <Protected>
-            <BookingConfirm />
-          </Protected>
-        }
-      />
+      {/* The booking flow used to live under /design/booking; old links land on the flow. */}
+      <Route path="/design/booking/*" element={<Navigate to="/book" replace />} />
       <Route
         path="/records/prescriptions/:visitId"
         element={
-          <Protected>
+          <PatientOnly>
             <Prescription />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route
         path="/appointments/:id/reschedule"
         element={
-          <Protected>
+          <PatientOnly>
             <Reschedule />
-          </Protected>
+          </PatientOnly>
         }
       />
       <Route

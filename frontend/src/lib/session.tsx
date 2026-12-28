@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api, tokens } from './api';
 import type { Clinic, LoginResponse, Patient, User } from './types';
 
@@ -19,6 +19,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [clinic, setClinic] = useState<Clinic | null>(null);
   const [loading, setLoading] = useState(true);
+  /** A sign-in started while the stored session was still loading wins over that load. */
+  const signingIn = useRef(false);
 
   const loadPatient = useCallback(async (role: string | undefined) => {
     if (role !== 'patient') {
@@ -44,8 +46,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         try {
           const me = await api.get<User>('/users/me');
           if (cancelled) return;
-          setUser(me);
-          await loadPatient(me.role);
+          if (!signingIn.current) {
+            setUser(me);
+            await loadPatient(me.role);
+          }
         } catch {
           tokens.clear();
         }
@@ -59,6 +63,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
+      signingIn.current = true;
       const res = await api.post<LoginResponse>('/auth/login', { email, password });
       tokens.set(res.accessToken, res.refreshToken);
       setUser(res.user);

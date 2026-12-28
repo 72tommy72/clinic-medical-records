@@ -131,7 +131,7 @@ export default function BookingConfirm() {
           <button
             className="h-12 rounded-lg lg:col-span-7 bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm"
             onClick={() =>
-              navigate('/design/booking/done', {
+              navigate('/book/done', {
                 state: {
                   doctorName: doctor.name,
                   specialization: doctor.specialization,

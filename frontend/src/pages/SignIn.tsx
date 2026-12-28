@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ApiError } from '../lib/api';
 import { AppShell } from '../components/ui';
 import { useI18n } from '../lib/i18n';
+import { canOpen, homeForRole } from '../lib/roles';
 import { useSession } from '../lib/session';
 
 const DEMO_PASSWORD = 'Demo12345';
@@ -25,17 +26,12 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false);
 
   if (user) {
-    // Staff land in the console; patients land in their record.
-    const home =
-      user.role === 'admin'
-        ? '/admin/settings/reschedule'
-        : user.role === 'doctor'
-          ? '/clinic/today'
-          : user.role === 'lab'
-            ? '/clinic/lab'
-            : '/';
-    const from = (location.state as { from?: string } | null)?.from ?? home;
-    return <Navigate to={from} replace />;
+    // Staff land in their own workspace; patients land in their record. A visitor who was
+    // bounced here from a page keeps that page only when their role may open it: a doctor
+    // who was bounced from "/" must not be sent back into the patient portal.
+    const requested = (location.state as { from?: string } | null)?.from;
+    const home = requested && canOpen(user.role, requested) ? requested : homeForRole(user.role);
+    return <Navigate to={home} replace />;
   }
 
   const phone = clinic?.branches.find((branch) => branch.phone)?.phone ?? null;

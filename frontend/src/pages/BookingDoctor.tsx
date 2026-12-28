@@ -271,7 +271,7 @@ export default function BookingDoctor() {
             </div>
             <Link
               className="shrink-0 h-11 px-5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2"
-              to={`/design/booking/${doctor.id}/confirm?slot=${encodeURIComponent(selected.startsAt)}&branch=${encodeURIComponent(
+              to={`/book/${doctor.id}/confirm?slot=${encodeURIComponent(selected.startsAt)}&branch=${encodeURIComponent(
                 selected.branch?.name ?? '',
               )}`}
             >
