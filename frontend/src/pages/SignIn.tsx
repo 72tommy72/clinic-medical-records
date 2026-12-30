@@ -77,13 +77,8 @@ export default function SignIn() {
       {/* Desktop: the brand stands beside the form instead of above it. */}
       <div className="relative hidden flex-col overflow-hidden bg-primary-container px-10 py-12 lg:flex">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-on-primary/15 text-on-primary">
-            <span className="material-symbols-outlined text-[24px]">local_hospital</span>
-          </span>
-          <div>
-            <p className="font-title-md text-title-md leading-none text-on-primary">MedRecords</p>
-            <p className="font-caption text-caption text-on-primary/80">{t('signin.portalLabel')}</p>
-          </div>
+          <img alt="MedRecords" className="h-11 w-auto" src="/images/medrecords-wordmark-light.svg" />
+          <p className="font-caption text-caption text-on-primary/80">{t('signin.portalLabel')}</p>
         </div>
         <div className="my-auto max-w-[460px] py-10">
           <h2 className="font-title-lg text-[38px] leading-[1.12] tracking-tight text-on-primary">{t('signin.title')}</h2>
@@ -105,13 +100,8 @@ export default function SignIn() {
 
       <div className="flex flex-col w-full pb-8 lg:mx-auto lg:max-w-[520px] lg:justify-center lg:px-10 lg:py-14">
         <div className="flex items-center gap-3 pt-4 pb-6 lg:hidden">
-          <div className="w-11 h-11 rounded-xl overflow-hidden shadow-sm flex items-center justify-center bg-secondary-fixed">
-            <img alt="MedRecords logo" className="w-full h-full object-cover" src="/images/medrecords-logo.svg" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-title-md text-title-md text-on-surface tracking-tight leading-none">MedRecords</span>
-            <span className="font-caption text-caption text-secondary font-medium tracking-wide">{t('signin.portalLabel')}</span>
-          </div>
+          <img alt="MedRecords" className="h-11 w-auto" src="/images/medrecords-wordmark.svg" />
+          <span className="font-caption text-caption text-secondary font-medium tracking-wide">{t('signin.portalLabel')}</span>
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl shadow-sm p-6 mb-6">
