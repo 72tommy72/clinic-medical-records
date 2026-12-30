@@ -69,8 +69,8 @@ function PatientSidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 flex-col border-e border-outline-variant/50 bg-surface-container-lowest lg:flex">
       <Link className="flex min-w-0 items-center gap-2.5 border-b border-outline-variant/50 px-4 py-3.5" to="/">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
-          <span className="material-symbols-outlined text-[22px]">local_hospital</span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary text-on-primary">
+          <img alt="MedRecords" className="h-10 w-10" src="/images/medrecords-logo-light.svg" />
         </span>
         <div className="min-w-0">
           <p className="truncate font-title-md text-[15px] font-semibold leading-5 text-on-surface">

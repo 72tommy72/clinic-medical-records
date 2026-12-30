@@ -61,8 +61,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const brand = (
     <div className="flex min-w-0 items-center gap-2.5">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
-        <span className="material-symbols-outlined text-[22px]">local_hospital</span>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary text-on-primary">
+        <img alt="MedRecords" className="h-10 w-10" src="/images/medrecords-logo-light.svg" />
       </span>
       <div className="min-w-0">
         <p className="truncate font-title-md text-[15px] leading-5 font-semibold text-on-surface">{clinic?.name ?? 'MedRecords Clinic'}</p>
