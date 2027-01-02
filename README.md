@@ -1,3 +1,5 @@
+> **Started September 2025 as an API-only project** ([medical-records-system](https://github.com/72tommy72/medical-records-system)), rebuilt as a full stack app in December 2026: the same API carried forward, with the patient app, the doctor workspace and the staff console.
+
 # MedRecords Clinic
 
 A clinic management system with a patient app, a doctor workspace and a staff console.
